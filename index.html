@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grover's Gym | Elite Fitness in Bihar</title>
+    <meta name="description" content="The most luxurious gym in Bihar. Expert trainers, premium equipment, and elite transformation programs at Grover's Gym.">
+    
+    <!-- Tailwind CSS (Via CDN for immediate use) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Config for Brand Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGold: '#D4AF37',
+                        brandBlack: '#0a0a0a',
+                        brandDark: '#111111',
+                        brandGray: '#1f1f1f',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #0a0a0a; color: white; }
+        .text-glow { text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+        .hero-overlay { background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,1)); }
+        
+        /* Gold Gradient Text */
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Mobile Menu Transition */
+        #mobile-menu { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- HEADER / NAVIGATION -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 border-b border-transparent bg-brandBlack/90 backdrop-blur-md">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="text-3xl font-heading font-bold uppercase tracking-wider text-white">
+                Grover's <span class="text-brandGold">Gym</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center text-sm font-semibold tracking-widest">
+                <a href="index.html" class="hover:text-brandGold transition">HOME</a>
+                <a href="#about" class="hover:text-brandGold transition">ABOUT</a>
+                <a href="#programs" class="hover:text-brandGold transition">PROGRAMS</a>
+                <a href="#trainers" class="hover:text-brandGold transition">TRAINERS</a>
+                <a href="#pricing" class="hover:text-brandGold transition">MEMBERSHIP</a>
+                <a href="#contact" class="hover:text-brandGold transition">CONTACT</a>
+                <a href="https://wa.me/8797625650" class="bg-brandGold text-black px-6 py-2 rounded-sm font-bold hover:bg-white transition uppercase">
+                    Join Now
+                </a>
+            </div>
+
+            <!-- Mobile Button -->
+            <button id="menu-btn" class="md:hidden text-brandGold text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="fixed top-0 right-0 h-full w-3/4 bg-brandDark transform translate-x-full shadow-2xl z-50 flex flex-col justify-center items-center space-y-8">
+            <button id="close-menu" class="absolute top-6 right-6 text-white text-2xl"><i class="fas fa-times"></i></button>
+            <a href="index.html" class="text-xl font-heading text-white hover:text-brandGold">HOME</a>
+            <a href="#about" class="text-xl font-heading text-white hover:text-brandGold">ABOUT</a>
+            <a href="#programs" class="text-xl font-heading text-white hover:text-brandGold">PROGRAMS</a>
+            <a href="#gallery" class="text-xl font-heading text-white hover:text-brandGold">GALLERY</a>
+            <a href="#contact" class="text-xl font-heading text-white hover:text-brandGold">CONTACT</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image (REPLACE src with real gym photo) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Grover's Gym Interior" class="w-full h-full object-cover opacity-60">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 mt-16">
+            <p class="text-brandGold tracking-[0.3em] font-bold uppercase mb-4 animate-pulse">Bihar's Premium Fitness Destination</p>
+            <h1 class="text-6xl md:text-8xl font-heading font-bold text-white mb-6 uppercase leading-tight">
+                Forged in <br><span class="text-stroke gold-text">Iron & Sweat</span>
+            </h1>
+            <p class="text-gray-300 max-w-2xl mx-auto mb-10 text-lg">
+                Experience world-class equipment, elite training, and a luxury atmosphere right here in Shiv Mandir Chowk.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#contact" class="bg-brandGold text-black px-8 py-4 font-bold uppercase tracking-widest hover:bg-white hover:scale-105 transition transform duration-300">
+                    Start Free Trial
+                </a>
+                <a href="#programs" class="border border-white text-white px-8 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-black transition">
+                    Explore Programs
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- STATS STRIP -->
+    <section class="bg-brandGold py-8">
+        <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-black">
+            <div>
+                <h3 class="text-4xl font-heading font-bold">5000+</h3>
+                <p class="text-sm font-bold uppercase">Sq Ft Area</p>
+            </div>
+            <div>
+                <h3 class="text-4xl font-heading font-bold">20+</h3>
+                <p class="text-sm font-bold uppercase">Expert Trainers</p>
+            </div>
+            <div>
+                <h3 class="text-4xl font-heading font-bold">100%</h3>
+                <p class="text-sm font-bold uppercase">Imported Equipment</p>
+            </div>
+            <div>
+                <h3 class="text-4xl font-heading font-bold">07</h3>
+                <p class="text-sm font-bold uppercase">Days Open</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 bg-brandBlack">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-brandGold"></div>
+                <!-- REPLACE with Founder Photo or Main Gym Floor -->
+                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop" 
+                     alt="Grover's Gym Floor" class="w-full grayscale hover:grayscale-0 transition duration-700 shadow-2xl">
+                <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-4 border-r-4 border-brandGold"></div>
+            </div>
+            <div>
+                <h4 class="text-brandGold font-bold tracking-widest uppercase mb-2">Who We Are</h4>
+                <h2 class="text-4xl md:text-5xl font-heading font-bold text-white mb-6 uppercase">Not Just A Gym.<br>A <span class="text-brandGold">Lifestyle.</span></h2>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    Located at Shiv Mandir Chowk, Grover's Gym is Bihar’s answer to international fitness standards. We don't just sell memberships; we sell discipline, luxury, and results. Whether you are a beginner or a pro athlete, our atmosphere is designed to push you beyond your limits.
+                </p>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center text-gray-300"><i class="fas fa-check text-brandGold mr-4"></i> Fully Air-Conditioned Luxury Space</li>
+                    <li class="flex items-center text-gray-300"><i class="fas fa-check text-brandGold mr-4"></i> Certified Nutrition & Training Experts</li>
+                    <li class="flex items-center text-gray-300"><i class="fas fa-check text-brandGold mr-4"></i> Advanced Biomechanics Equipment</li>
+                </ul>
+                <img src="https://via.placeholder.com/150x60?text=Signature" alt="Founder Signature" class="opacity-50">
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES / PROGRAMS -->
+    <section id="programs" class="py-20 bg-brandDark relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-heading font-bold uppercase text-white">Our <span class="text-brandGold">Programs</span></h2>
+                <div class="w-24 h-1 bg-brandGold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group relative bg-brandGray p-8 border border-white/5 hover:border-brandGold transition duration-300">
+                    <i class="fas fa-dumbbell text-5xl text-brandGold mb-6 group-hover:scale-110 transition"></i>
+                    <h3 class="text-2xl font-heading font-bold text-white mb-4 uppercase">Strength Training</h3>
+                    <p class="text-gray-400 text-sm mb-6">Heavy lifting zones with Olympic bars, squat racks, and deadlift platforms designed for raw power.</p>
+                    <a href="#" class="text-brandGold font-bold text-sm uppercase tracking-widest hover:text-white">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group relative bg-brandGray p-8 border border-white/5 hover:border-brandGold transition duration-300">
+                    <i class="fas fa-heartbeat text-5xl text-brandGold mb-6 group-hover:scale-110 transition"></i>
+                    <h3 class="text-2xl font-heading font-bold text-white mb-4 uppercase">Cardio & Endurance</h3>
+                    <p class="text-gray-400 text-sm mb-6">Top-tier treadmills, ellipticals, and spin bikes to boost your stamina and heart health.</p>
+                    <a href="#" class="text-brandGold font-bold text-sm uppercase tracking-widest hover:text-white">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group relative bg-brandGray p-8 border border-white/5 hover:border-brandGold transition duration-300">
+                    <i class="fas fa-user-ninja text-5xl text-brandGold mb-6 group-hover:scale-110 transition"></i>
+                    <h3 class="text-2xl font-heading font-bold text-white mb-4 uppercase">Personal Training</h3>
+                    <p class="text-gray-400 text-sm mb-6">1-on-1 coaching customized to your body type, goals, and schedule for maximum results.</p>
+                    <a href="#" class="text-brandGold font-bold text-sm uppercase tracking-widest hover:text-white">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMI CALCULATOR SECTION -->
+    <section class="py-20 bg-brandBlack border-t border-white/10">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl font-heading font-bold text-white uppercase mb-4">Calculate Your <span class="text-brandGold">BMI</span></h2>
+                <p class="text-gray-400 mb-8">Not sure where to start? Calculate your Body Mass Index to understand your current fitness level.</p>
+                
+                <form id="bmi-form" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="number" id="height" placeholder="Height (cm)" class="w-full bg-brandGray border border-white/10 text-white p-4 focus:border-brandGold focus:outline-none">
+                        <input type="number" id="weight" placeholder="Weight (kg)" class="w-full bg-brandGray border border-white/10 text-white p-4 focus:border-brandGold focus:outline-none">
+                    </div>
+                    <button type="button" onclick="calculateBMI()" class="w-full bg-white text-black font-bold uppercase py-4 hover:bg-brandGold transition">Calculate Now</button>
+                </form>
+                <div id="bmi-result" class="mt-6 hidden p-4 border border-brandGold text-center">
+                    <p class="text-brandGold font-bold text-xl">Your BMI is: <span id="bmi-value"></span></p>
+                    <p class="text-white text-sm mt-1" id="bmi-status"></p>
+                </div>
+            </div>
+            <!-- Image suggestion: A fit person measuring waist or standing on scale -->
+            <div class="hidden md:block">
+                <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2070&auto=format&fit=crop" alt="Fitness Calculation" class="w-full h-96 object-cover grayscale opacity-80">
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING / MEMBERSHIP -->
+    <section id="pricing" class="py-20 bg-brandDark">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-heading font-bold uppercase text-white">Membership <span class="text-brandGold">Plans</span></h2>
+                <p class="text-gray-400 mt-2">Invest in yourself. Choose your tier.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Silver -->
+                <div class="bg-brandGray p-8 border-t-4 border-gray-500 text-center hover:scale-105 transition duration-300">
+                    <h3 class="text-2xl font-bold text-white mb-2">MONTHLY</h3>
+                    <p class="text-gray-400 text-sm mb-6">For the starters</p>
+                    <h4 class="text-4xl font-heading font-bold text-brandGold mb-6">₹1,500<span class="text-sm text-gray-500">/mo</span></h4>
+                    <ul class="text-gray-300 text-sm space-y-3 mb-8 text-left pl-8">
+                        <li><i class="fas fa-check text-brandGold mr-2"></i> Gym Access</li>
+                        <li><i class="fas fa-check text-brandGold mr-2"></i> Cardio Zone</li>
+                        <li><i class="fas fa-check text-brandGold mr-2"></i> General Trainer Support</li>
+                    </ul>
+                    <a href="#contact" class="block w-full border border-white text-white py-3 font-bold uppercase hover:bg-white hover:text-black transition">Select Plan</a>
+                </div>
+
+                <!-- Gold (Featured) -->
+                <div class="bg-brandBlack p-8 border-t-4 border-brandGold text-center transform scale-105 shadow-2xl relative">
+                    <div class="absolute top-0 right-0 bg-brandGold text-black text-xs font-bold px-3 py-1">BEST VALUE</div>
+                    <h3 class="text-2xl font-bold text-white mb-2">QUARTERLY</h3>
+                    <p class="text-gray-400 text-sm mb-6">Commit to change</p>
+                    <h4 class="text-4xl font-heading font-bold text-brandGold mb-6">₹4,000<span class="text-sm text-gray-500">/3 mo</span></h4>
+                    <ul class="text-gray-300 text-sm space-y-3 mb-8 text-left pl-8">
+                        <li><i class="fas fa-check text-brandGold mr-2"></i> All Gym Access</li>
+                        <li><i class="fas fa-check text-brandGold mr-2"></i> Diet Consultation</li>
+                        <li><i class="fas fa-check text-brandGold mr-2"></i> 1 Personal Training Session</li>
+                        <li><i class="fas fa-check text-brandGold mr-2"></i> Free Locker</li>
+                    </ul>
+                    <a href="#contact" class="block w-full bg-brandGold text-black py-3 font-bold uppercase hover:bg-white transition">Select Plan</a>
+                </div>
+
+                <!-- Platinum -->
+                <div class="bg-brandGray p-8 border-t-4 border-white text-center hover:scale-105 transition duration-300">
+                    <h3 class="text-2xl font-bold text-white mb-2">YEARLY</h3>
+                    <p class="text-gray-400 text-sm mb-6">The Elite Circle</p>
+                    <h4 class="text-4xl font-heading font-bold text-brandGold mb-6">₹12,000<span class="text-sm text-gray-500">/yr</span></h4>
+                    <ul class="text-gray-300 text-sm space-y-3 mb-8 text-left pl-8">
+                        <li><i class="fas fa-check text-brandGold mr-2"></i> VIP Access</li>
+                        <li><i class="fas fa-check text-brandGold mr-2"></i> Full Diet Plan</li>
+                        <li><i class="fas fa-check text-brandGold mr-2"></i> Supplement Guidance</li>
+                        <li><i class="fas fa-check text-brandGold mr-2"></i> Guest Passes</li>
+                    </ul>
+                    <a href="#contact" class="block w-full border border-white text-white py-3 font-bold uppercase hover:bg-white hover:text-black transition">Select Plan</a>
+                </div>
+            </div>
+            <p class="text-center text-gray-500 text-xs mt-8">*Prices are subject to change. Contact front desk for latest offers.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT & FOOTER -->
+    <footer id="contact" class="bg-black pt-20 border-t border-white/10">
+        <div class="container mx-auto px-6 mb-12">
+            <div class="grid md:grid-cols-2 gap-12">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h2 class="text-3xl font-heading font-bold text-white uppercase mb-6">Visit <span class="text-brandGold">Grover's Gym</span></h2>
+                    <p class="text-gray-400 mb-8">Stop by for a tour of our premium facilities and meet our expert trainers.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-brandGold text-xl mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="text-white font-bold uppercase">Location</h4>
+                                <p class="text-gray-400">Shiv Mandir Chowk, Yagyashala Mandir Ke Pichhle Wali Gali,<br>Bihar – 854105</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-phone-alt text-brandGold text-xl mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="text-white font-bold uppercase">Call Us</h4>
+                                <p class="text-gray-400"><a href="tel:8797625650" class="hover:text-brandGold">8797625650</a></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-clock text-brandGold text-xl mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="text-white font-bold uppercase">Opening Hours</h4>
+                                <p class="text-gray-400">Mon - Sat: 05:30 AM – 10:00 PM<br>Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Map Embed -->
+                <div class="h-80 w-full bg-gray-800 rounded-lg overflow-hidden border border-brandGold/30">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3590.873266157303!2d87.47!3d25.77!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDQ2JzEwLjAiTiA4N8KwMjgnMjAuMCJF!5e0!3m2!1sen!2sin!4v1630000000000!5m2!1sen!2sin" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="bg-brandDark py-6 text-center border-t border-white/5">
+            <p class="text-gray-500 text-sm">© 2024 Grover's Gym. All Rights Reserved. Built for Luxury.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/8797625650" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition z-50 animate-bounce">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        // 2. BMI Calculator Logic
+        function calculateBMI() {
+            const height = document.getElementById('height').value;
+            const weight = document.getElementById('weight').value;
+            const resultBox = document.getElementById('bmi-result');
+            const bmiValue = document.getElementById('bmi-value');
+            const bmiStatus = document.getElementById('bmi-status');
+
+            if (height > 0 && weight > 0) {
+                const bmi = (weight / ((height / 100) * (height / 100))).toFixed(1);
+                resultBox.classList.remove('hidden');
+                bmiValue.innerText = bmi;
+
+                if (bmi < 18.5) bmiStatus.innerText = "Underweight - Let's bulk up!";
+                else if (bmi >= 18.5 && bmi < 24.9) bmiStatus.innerText = "Normal - Maintain the grind.";
+                else if (bmi >= 25 && bmi < 29.9) bmiStatus.innerText = "Overweight - Time to cut.";
+                else bmiStatus.innerText = "Obese - Join our fat loss program.";
+            } else {
+                alert("Please enter valid height and weight!");
+            }
+        }
+    </script>
+</body>
+</html>
